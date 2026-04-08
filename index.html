@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Biology · WACE ATAR Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf8f3;
+    --warm-white: #fffefb;
+    --text: #2a2118;
+    --text-muted: #7a6f61;
+    --text-light: #b0a695;
+    --border: #e8e2d8;
+    --border-light: #f0ece4;
+    --accent: #c17b3f;
+    --accent-light: #f5ead8;
+    --accent-dark: #8a5429;
+    --teal: #2d7a6e;
+    --teal-light: #dff2ee;
+    --teal-dark: #1a5048;
+    --rose: #b85050;
+    --rose-light: #faeaea;
+    --violet: #6254a8;
+    --violet-light: #eeeafb;
+    --green: #4a7c3f;
+    --green-light: #e8f3e5;
+    --amber: #9c6f20;
+    --amber-light: #fdf0d8;
+    --sidebar-w: 260px;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(42,33,24,0.07);
+    --shadow-hover: 0 6px 24px rgba(42,33,24,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: var(--sidebar-w);
+    min-height: 100vh;
+    background: var(--warm-white);
+    border-right: 1px solid var(--border);
+    position: fixed;
+    top: 0; left: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+  }
+
+  .sidebar-brand {
+    padding: 2rem 1.5rem 1.5rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .sidebar-brand .eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-brand h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text);
+  }
+
+  .sidebar-brand .subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  .sidebar-nav { padding: 1rem 0.75rem; flex: 1; }
+
+  .nav-section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    padding: 0.75rem 0.75rem 0.35rem;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 400;
+    transition: all 0.15s;
+    margin-bottom: 2px;
+  }
+
+  .nav-link:hover { background: var(--accent-light); color: var(--accent-dark); }
+  .nav-link.active { background: var(--accent-light); color: var(--accent-dark); font-weight: 500; }
+
+  .nav-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .progress-bar {
+    margin: 1rem 1.5rem;
+    padding: 1rem;
+    background: var(--accent-light);
+    border-radius: var(--radius);
+    border: 1px solid #e8d0b0;
+  }
+
+  .progress-bar .pb-label {
+    font-size: 11px;
+    color: var(--accent-dark);
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .pb-track {
+    height: 4px;
+    background: #e8d0b0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .pb-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+    width: 0%;
+    transition: width 0.5s ease;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    padding: 0;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 4rem 4rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(193,123,63,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40%;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(45,122,110,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text);
+    max-width: 560px;
+    margin-bottom: 1.2rem;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 540px;
+    line-height: 1.75;
+    margin-bottom: 2rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-stat .lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  /* ── CONTENT AREA ── */
+  .content { padding: 3rem 4rem 5rem; max-width: 900px; }
+
+  /* ── UNIT SECTION ── */
+  .unit-section {
+    margin-bottom: 4rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .unit-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .unit-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .unit-number {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .unit-header-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .unit-header-text p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── DEF CARDS ── */
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  .def-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .def-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+  }
+
+  .def-card.open { border-color: var(--accent); }
+
+  .def-term {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .def-term .toggle-icon {
+    font-size: 14px;
+    color: var(--text-light);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+
+  .def-card.open .toggle-icon { transform: rotate(180deg); color: var(--accent); }
+
+  .def-body { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+  .def-tip {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .def-card.open .def-tip { display: block; }
+
+  .tip-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    padding: 3px 8px;
+    border-radius: 99px;
+    margin-bottom: 6px;
+  }
+
+  .def-tip p { font-size: 12.5px; color: var(--accent-dark); line-height: 1.6; }
+
+  /* ── PROCESS BOXES ── */
+  .process-box {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .process-box h4 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .process-box h4::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 14px;
+    border-radius: 99px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .step-list { list-style: none; counter-reset: step; }
+
+  .step-list li {
+    counter-increment: step;
+    display: flex;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    align-items: flex-start;
+  }
+
+  .step-list li:last-child { border-bottom: none; }
+
+  .step-list li::before {
+    content: counter(step);
+    min-width: 20px;
+    height: 20px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── COMPARE GRID ── */
+  .compare-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1.2rem;
+  }
+
+  .ccard {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem;
+  }
+
+  .ccard-head {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 99px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  .ccard ul { list-style: none; }
+
+  .ccard ul li {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    padding: 4px 0;
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .ccard ul li:last-child { border-bottom: none; }
+
+  .ccard ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    margin: 1rem 0 1.5rem;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .callout-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  .callout.violet { background: var(--violet-light); border-left: 3px solid var(--violet); color: #3d3275; }
+  .callout.violet .callout-label { color: var(--violet); }
+  .callout.teal { background: var(--teal-light); border-left: 3px solid var(--teal); color: var(--teal-dark); }
+  .callout.teal .callout-label { color: var(--teal); }
+  .callout.rose { background: var(--rose-light); border-left: 3px solid var(--rose); color: #7a2929; }
+  .callout.rose .callout-label { color: var(--rose); }
+  .callout.amber { background: var(--amber-light); border-left: 3px solid var(--amber); color: #6b4710; }
+  .callout.amber .callout-label { color: var(--amber); }
+  .callout.green { background: var(--green-light); border-left: 3px solid var(--green); color: #2d4e25; }
+  .callout.green .callout-label { color: var(--green); }
+
+  /* ── DIVIDER ── */
+  .soft-divider {
+    height: 1px;
+    background: var(--border-light);
+    margin: 1.75rem 0;
+  }
+
+  /* ── PRACTICE QUESTIONS ── */
+  .q-hero {
+    background: var(--text);
+    color: #faf8f3;
+    padding: 2.5rem 4rem;
+    border-bottom: 1px solid #3a3028;
+  }
+
+  .q-hero .eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .q-hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: #faf8f3;
+    margin-bottom: 0.5rem;
+  }
+
+  .q-hero p { font-size: 13px; color: #b0a695; }
+
+  .q-content { padding: 3rem 4rem 5rem; max-width: 900px; }
+
+  .q-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem 1.5rem;
+    margin-bottom: 1.2rem;
+    transition: box-shadow 0.2s;
+  }
+
+  .q-card:hover { box-shadow: var(--shadow); }
+
+  .q-meta {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .q-num {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .q-marks {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--amber-light);
+    color: var(--amber);
+  }
+
+  .q-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 400;
+  }
+
+  .q-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+
+  .reveal-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .reveal-btn:hover { background: var(--accent-light); color: var(--accent-dark); border-color: var(--accent); }
+
+  .answer-box {
+    display: none;
+    margin-top: 1rem;
+    padding: 1.1rem 1.2rem;
+    background: var(--green-light);
+    border-radius: 8px;
+    border-left: 3px solid var(--green);
+  }
+
+  .answer-box.shown { display: block; }
+
+  .answer-box .ans-label {
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--green);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .answer-box p, .answer-box li {
+    font-size: 13px;
+    color: #2d4e25;
+    line-height: 1.7;
+  }
+
+  .answer-box ul { padding-left: 1.2rem; margin-top: 4px; }
+  .answer-box ul li { margin-bottom: 4px; }
+
+  /* ── UNIT COLOR THEMING ── */
+  .u1 .unit-number { background: #fdf0d8; color: #9c6f20; }
+  .u2 .unit-number { background: var(--teal-light); color: var(--teal-dark); }
+  .u3 .unit-number { background: var(--rose-light); color: var(--rose); }
+  .u4 .unit-number { background: var(--violet-light); color: var(--violet); }
+  .u5 .unit-number { background: var(--green-light); color: var(--green); }
+  .u6 .unit-number { background: #faeaea; color: #b85050; }
+  .u7 .unit-number { background: #e8f3e5; color: #4a7c3f; }
+  .u8 .unit-number { background: #eeeafb; color: #6254a8; }
+  .u9 .unit-number { background: #dff2ee; color: #1a5048; }
+
+  .u1 .ccard-head { background: var(--amber-light); color: var(--amber); }
+  .u2 .ccard-head { background: var(--teal-light); color: var(--teal-dark); }
+  .u3 .ccard-head { background: var(--rose-light); color: var(--rose); }
+  .u4 .ccard-head { background: var(--violet-light); color: var(--violet); }
+  .u5 .ccard-head { background: var(--green-light); color: var(--green); }
+  .u6 .ccard-head { background: var(--rose-light); color: var(--rose); }
+  .u7 .ccard-head { background: var(--green-light); color: var(--green); }
+  .u8 .ccard-head { background: var(--violet-light); color: var(--violet); }
+  .u9 .ccard-head { background: var(--teal-light); color: var(--teal-dark); }
+
+  .u1 .ccard ul li::before { background: var(--amber); }
+  .u2 .ccard ul li::before { background: var(--teal); }
+  .u3 .ccard ul li::before { background: var(--rose); }
+  .u4 .ccard ul li::before { background: var(--violet); }
+  .u5 .ccard ul li::before { background: var(--green); }
+  .u6 .ccard ul li::before { background: var(--rose); }
+  .u7 .ccard ul li::before { background: var(--green); }
+  .u8 .ccard ul li::before { background: var(--violet); }
+  .u9 .ccard ul li::before { background: var(--teal); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .hero, .content, .q-hero, .q-content { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .compare-2 { grid-template-columns: 1fr; }
+    .hero h2 { font-size: 28px; }
+    .def-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .hint-text {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hint-text span {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 14px;
+    font-size: 9px;
+    color: var(--accent-dark);
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <span class="eyebrow">WACE ATAR</span>
+    <h1>Human<br>Biology</h1>
+    <div class="subtitle">Disease &amp; Immunity · 99 ATAR Guide</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Units</div>
+    <a class="nav-link active" href="#u1"><span class="nav-dot" style="background:#9c6f20"></span>1. Infectious Disease</a>
+    <a class="nav-link" href="#u2"><span class="nav-dot" style="background:#2d7a6e"></span>2. External Defences</a>
+    <a class="nav-link" href="#u3"><span class="nav-dot" style="background:#b85050"></span>3. Innate Immunity</a>
+    <a class="nav-link" href="#u4"><span class="nav-dot" style="background:#6254a8"></span>4. Antibody-Mediated</a>
+    <a class="nav-link" href="#u5"><span class="nav-dot" style="background:#4a7c3f"></span>5. Cell-Mediated</a>
+    <a class="nav-link" href="#u6"><span class="nav-dot" style="background:#b85050"></span>6. Active &amp; Passive</a>
+    <a class="nav-link" href="#u7"><span class="nav-dot" style="background:#4a7c3f"></span>7. Antibiotics &amp; Antivirals</a>
+    <a class="nav-link" href="#u8"><span class="nav-dot" style="background:#6254a8"></span>8. Recombinant DNA</a>
+    <a class="nav-link" href="#u9"><span class="nav-dot" style="background:#2d7a6e"></span>9. Gene &amp; Cell Therapy</a>
+    <div class="nav-section-label" style="margin-top:0.5rem;">Practice</div>
+    <a class="nav-link" href="#practice"><span class="nav-dot" style="background:#c17b3f"></span>Practice Questions</a>
+  </nav>
+
+  <div class="progress-bar">
+    <div class="pb-label"><span>Cards revealed</span><span id="revealed-count">0 / 44</span></div>
+    <div class="pb-track"><div class="pb-fill" id="progress-fill"></div></div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="eyebrow">WACE ATAR Human Biology</span>
+    <h2>Your complete study guide to disease &amp; immunity</h2>
+    <p>Every definition, process, and comparison you need — written for 99 ATAR detail. Tap any card to reveal the exam tip that top students know.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">9</span><span class="lbl">Units</span></div>
+      <div class="hero-stat"><span class="num">44</span><span class="lbl">Definitions</span></div>
+      <div class="hero-stat"><span class="num">20</span><span class="lbl">Practice Qs</span></div>
+      <div class="hero-stat"><span class="num">100%</span><span class="lbl">Syllabus covered</span></div>
+    </div>
+  </section>
+
+  <div class="content">
+
+  <!-- ═══════════════════════════════════
+       UNIT 1 — INFECTIOUS DISEASE
+  ═══════════════════════════════════ -->
+  <section class="unit-section u1" id="u1">
+    <div class="unit-header">
+      <div class="unit-number">1</div>
+      <div class="unit-header-text">
+        <h3>Infectious Disease &amp; Pathogens</h3>
+        <p>Viruses vs. bacteria, disease mechanisms, and transmission routes. A favourite exam topic.</p>
+      </div>
+    </div>
+    <div class="hint-text"><span>i</span> Tap any definition card to reveal the 99 ATAR exam tip</div>
+    <div class="def-grid">
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Infectious disease <span class="toggle-icon">▾</span></div>
+        <div class="def-body">A disease caused by the invasion and multiplication of pathogenic microorganisms within a host organism, which may be transmitted to other hosts.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Distinguish <em>infectious</em> (transmissible pathogens) from <em>non-infectious</em> (genetic, lifestyle). Examiners want you to explicitly link cause → transmission → immune response in extended answers.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Pathogen <span class="toggle-icon">▾</span></div>
+        <div class="def-body">A microorganism (virus, bacterium, fungus, protozoan) capable of causing disease in a susceptible host by disrupting normal physiological function.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>The word "susceptible" is key — immunity determines whether disease results. Always mention host susceptibility in epidemiology answers.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Bacteria <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Single-celled prokaryotic organisms with no membrane-bound nucleus. Structure includes: cell wall (peptidoglycan), plasma membrane, cytoplasm, 70S ribosomes, circular chromosome, and sometimes a flagellum, pili, or capsule.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Bacteria cause disease in two ways: (1) producing exotoxins/endotoxins, or (2) directly invading and destroying host cells. Knowing both mechanisms scores higher marks than just writing "they make you sick."</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Virus <span class="toggle-icon">▾</span></div>
+        <div class="def-body">An acellular, obligate intracellular pathogen consisting of genetic material (DNA or RNA) enclosed in a protein capsid, sometimes with a lipid envelope derived from the host cell membrane.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Viruses <em>replicate</em> (not reproduce) using host cell machinery — they are not cells. They cause disease by lysing host cells or triggering damaging immune responses. Use the lytic/lysogenic cycle if relevant.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Direct transmission <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Transfer of a pathogen directly from an infected host to a new host with no intermediate. Includes: physical contact (skin, sexual), respiratory droplets, and mother-to-child (vertical).</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Respiratory droplet is still <em>direct</em> — the pathogen travels host-to-host without an intermediate. Examples: influenza, SARS-CoV-2, STIs. Contrast with airborne (indirect, via aerosols).</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Indirect transmission <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Transfer of a pathogen via an intermediate. Routes include: fomites (contaminated objects), vectors (organisms like mosquitoes), contaminated food and water, and airborne aerosols.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Always give a specific example: malaria (vector — <em>Anopheles</em> mosquito), cholera (contaminated water), hepatitis B (fomites). Vague answers lose marks at the top grade.</p></div>
+      </div>
+    </div>
+    <div class="compare-2">
+      <div class="ccard">
+        <div class="ccard-head">Bacteria</div>
+        <ul>
+          <li>Prokaryote — no nucleus</li>
+          <li>Cell wall (peptidoglycan)</li>
+          <li>Can reproduce independently</li>
+          <li>Larger (~1–10 µm)</li>
+          <li>Treated by antibiotics</li>
+          <li>Kills via toxins or cell invasion</li>
+        </ul>
+      </div>
+      <div class="ccard">
+        <div class="ccard-head">Virus</div>
+        <ul>
+          <li>Acellular — not a cell</li>
+          <li>Protein capsid (± envelope)</li>
+          <li>Replicates only inside host cell</li>
+          <li>Smaller (~20–300 nm)</li>
+          <li>Treated by antivirals</li>
+          <li>Kills via cell lysis or immune damage</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout violet">
+      <span class="callout-label">Exam essentials</span>
+      You must be able to describe both bacterial AND viral disease mechanisms. A common mistake is writing "bacteria invade cells" without specifying toxin production — many bacteria cause disease extracellularly via toxins (e.g. <em>Vibrio cholerae</em> never enters your cells, but its toxin causes severe fluid loss).
+    </div>
+  </section>
+
+  <div class="soft-divider"></div>
+
+  <!-- ═══════════════════════════════════
+       UNIT 2 — EXTERNAL DEFENCES
+  ═══════════════════════════════════ -->
+  <section class="unit-section u2" id="u2">
+    <div class="unit-header">
+      <div class="unit-number">2</div>
+      <div class="unit-header-text">
+        <h3>External Defence Mechanisms</h3>
+        <p>The body's first line of defence — physical, chemical, and microbiological barriers at every surface.</p>
+      </div>
+    </div>
+    <div class="def-grid">
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Physical barrier <span class="toggle-icon">▾</span></div>
+        <div class="def-body">A structural feature that mechanically prevents pathogen entry. Examples: intact skin (keratinised epidermis), mucous membranes lining passages, and cilia in the respiratory tract.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Cilia + mucus together form the "mucociliary escalator" — cilia beat upwards, trapping and moving pathogens away from the lungs. Name this process specifically for full marks.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Chemical barrier <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Secretions with antimicrobial properties that destroy or inhibit pathogens. Examples: lysozyme (in tears, saliva, mucus), hydrochloric acid in the stomach, sebum (slightly acidic pH on skin), and cerumen (earwax).</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Know the <em>mechanism</em> of each: lysozyme cleaves bacterial cell wall peptidoglycan → cell lysis; HCl denatures proteins and kills most bacteria. Mechanism questions are worth 2–3 marks.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Microbiological barrier <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Normal flora (microflora/microbiome) — commensal microorganisms that colonise surfaces and outcompete pathogens for nutrients and attachment sites, and produce inhibitory substances.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Antibiotics can disrupt the microbiome, allowing opportunistic pathogens (e.g. <em>Candida albicans</em>) to proliferate — link this to antibiotic side effects in extended answers.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Lysozyme <span class="toggle-icon">▾</span></div>
+        <div class="def-body">An enzyme found in tears, saliva, mucus, and sweat that cleaves glycosidic bonds in bacterial peptidoglycan cell walls, causing osmotic lysis.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>This is a chemical barrier AND an enzyme — saying it "destroys cell walls" is enough for most marks, but naming peptidoglycan and osmotic lysis earns the top descriptor.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Cerumen <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Earwax produced by glands in the ear canal. Acts as a physical trap for particles and microorganisms, and has a slightly acidic pH and contains lysozyme — combined physical and chemical defence.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Often forgotten! Cerumen is both physical AND chemical — worth mentioning in "list non-specific defences" questions to demonstrate breadth of knowledge.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Protective reflexes <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Involuntary responses that expel pathogens: sneezing (expels from nasal passages), coughing (expels from lower respiratory tract), vomiting (removes gastric pathogens), diarrhoea (flushes intestinal pathogens).</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Reflexes are non-specific — they don't target a specific pathogen. For each reflex, state the stimulus (irritant/toxin) AND the benefit (expulsion of pathogen). Don't just list them.</p></div>
+      </div>
+    </div>
+    <div class="callout teal">
+      <span class="callout-label">Classification tip</span>
+      Classify every barrier as physical, chemical, or microbiological — and many are BOTH (e.g. mucus is physical/trapping + chemical/contains lysozyme). Showing this overlap in an exam response demonstrates deeper understanding.
+    </div>
+  </section>
+
+  <div class="soft-divider"></div>
+
+  <!-- ═══════════════════════════════════
+       UNIT 3 — INNATE IMMUNITY
+  ═══════════════════════════════════ -->
+  <section class="unit-section u3" id="u3">
+    <div class="unit-header">
+      <div class="unit-number">3</div>
+      <div class="unit-header-text">
+        <h3>Innate Immunity: Inflammation &amp; Fever</h3>
+        <p>The second line of defence. Fast, non-specific, and critical for buying time until adaptive immunity kicks in.</p>
+      </div>
+    </div>
+    <div class="def-grid">
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Innate immune system <span class="toggle-icon">▾</span></div>
+        <div class="def-body">The non-specific, pre-existing immune response present from birth. It responds immediately to any pathogen using phagocytosis, inflammation, fever, and natural killer cells — without needing prior exposure.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Key contrast with adaptive: innate is <em>non-specific</em> and has <em>no immunological memory</em>. State both in comparison questions.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Phagocytosis <span class="toggle-icon">▾</span></div>
+        <div class="def-body">The process by which phagocytes engulf and destroy pathogens. Steps: chemotaxis → adherence → ingestion (phagosome formation) → fusion with lysosome (phagolysosome) → enzymatic destruction → exocytosis of debris.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Know the full sequence — especially phagosome → phagolysosome fusion. "The cell eats the bacteria" earns zero marks. Name the vesicles and the enzymes (hydrolytic enzymes, reactive oxygen species).</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Neutrophils <span class="toggle-icon">▾</span></div>
+        <div class="def-body">The most abundant white blood cell (~60–70% of WBCs). They are first to arrive at infection sites, are short-lived phagocytes that engulf and destroy pathogens, and form pus when dead.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Neutrophils are <em>first responders</em> (arrive within minutes–hours). Distinguish from macrophages (longer-lived, also present antigen). Confusing these costs marks.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Macrophage <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Large, long-lived phagocytes derived from monocytes that reside in tissues. They phagocytose pathogens, release cytokines, and act as antigen-presenting cells (APCs) — bridging innate and adaptive immunity.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Macrophages are the critical link between innate and adaptive immunity — they present antigens on MHC II to helper T cells. Examiners love this bridge concept in 6–8 mark responses.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Natural killer (NK) cells <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Lymphocytes of the innate immune system that detect and kill virus-infected cells and tumour cells by releasing cytotoxic chemicals (perforins, granzymes) — without needing prior sensitisation.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>NK cells target cells with abnormal or absent MHC I ("missing self" hypothesis) — they don't need specific antigen recognition. This is what distinguishes them from cytotoxic T cells.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Inflammation <span class="toggle-icon">▾</span></div>
+        <div class="def-body">A localised, non-specific response to tissue injury or infection. Cardinal signs: redness (rubor), heat (calor), swelling (tumor), pain (dolor), and loss of function (functio laesa).</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>For mechanism: mast cells release histamine → vasodilation + increased vascular permeability → fluid exudate (oedema) + neutrophil recruitment via chemokines. Know the molecular steps, not just the symptoms.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Histamine <span class="toggle-icon">▾</span></div>
+        <div class="def-body">A chemical mediator released by mast cells and basophils during inflammation. Causes vasodilation of arterioles and increased permeability of capillaries, allowing plasma proteins and phagocytes to enter infected tissue.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Histamine's dual action (vasodilation + permeability) explains both redness AND swelling. Linking mechanism to symptom is worth extra marks. Antihistamines block histamine receptors — link this to allergic responses.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Fever <span class="toggle-icon">▾</span></div>
+        <div class="def-body">An elevation in body temperature above the normal set-point (~37°C), triggered by pyrogens acting on the hypothalamus. Causes: increased metabolic rate of immune cells, inhibition of pathogen replication, enhanced phagocytosis.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Benefits: enhanced immune cell activity, inhibited pathogen enzyme function. Risks: >40°C → protein denaturation, dehydration, seizures. Always give BOTH sides in an "evaluate" question.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Cytokines <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Chemical signalling proteins (e.g. interleukins, interferons, chemokines, TNF) released by immune cells to regulate and coordinate immune responses — including attracting phagocytes, activating lymphocytes, and inducing fever.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Cytokines are the communication network of the immune system. In extended responses, name a specific example (e.g. "interleukin-1 acts as a pyrogen on the hypothalamus") rather than just saying "cytokines are released."</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Lymphatic system <span class="toggle-icon">▾</span></div>
+        <div class="def-body">A network of lymph vessels, lymph nodes, and lymphoid organs that drains interstitial fluid (lymph), filters pathogens, and houses lymphocytes. Lymph nodes are sites of antigen presentation and immune cell activation.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Swollen lymph nodes = lymphadenopathy. This occurs because lymphocytes are rapidly proliferating (clonal expansion) in response to antigen. Explain this mechanism in extended responses.</p></div>
+      </div>
+    </div>
+    <div class="process-box">
+      <h4>Steps of inflammation</h4>
+      <ol class="step-list">
+        <li>Tissue injury or pathogen entry detected by mast cells and macrophages</li>
+        <li>Mast cells release histamine and heparin — vasodilation and increased vascular permeability</li>
+        <li>Blood flow increases to area → redness and heat</li>
+        <li>Plasma proteins and fluid leak into tissues → swelling and pain</li>
+        <li>Chemokines attract neutrophils and monocytes via chemotaxis</li>
+        <li>Phagocytes migrate through capillary walls (diapedesis) to site of infection</li>
+        <li>Phagocytosis of pathogens; pus forms from dead neutrophils and debris</li>
+        <li>Complement system activated → opsonisation and pathogen lysis</li>
+      </ol>
+    </div>
+    <div class="callout rose">
+      <span class="callout-label">Common error</span>
+      Students often confuse the <em>signs</em> of inflammation with the <em>mechanisms</em>. "Redness occurs" is only worth one mark. "Redness occurs due to vasodilation caused by histamine from mast cells, which increases blood flow to the area" is worth three.
+    </div>
+  </section>
+
+  <div class="soft-divider"></div>
+
+  <!-- ═══════════════════════════════════
+       UNIT 4 — ANTIBODY-MEDIATED
+  ═══════════════════════════════════ -->
+  <section class="unit-section u4" id="u4">
+    <div class="unit-header">
+      <div class="unit-number">4</div>
+      <div class="unit-header-text">
+        <h3>Antibody-Mediated (Humoral) Immunity</h3>
+        <p>B cells, antibodies, and the primary vs. secondary immune response. Essential for vaccines.</p>
+      </div>
+    </div>
+    <div class="def-grid">
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Antigen <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Any molecule (usually a protein or polysaccharide on the surface of a pathogen) capable of triggering a specific immune response and binding to an antibody or T-cell receptor. Can be foreign (non-self) or self-antigens on body cells.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>An antigen is not the same as a pathogen — it's a <em>specific molecule</em> on the pathogen. Viruses and bacteria carry many different antigens. Precise language scores full marks.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Antibody (immunoglobulin) <span class="toggle-icon">▾</span></div>
+        <div class="def-body">A Y-shaped glycoprotein produced by plasma cells (effector B cells) with two identical antigen-binding sites (variable regions) that are complementary in shape to a specific antigen epitope.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Know the structure: two heavy chains + two light chains, variable regions (antigen-specific binding), constant region (determines antibody class). Agglutination, neutralisation, and opsonisation are three mechanisms of action — know all three.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">B lymphocyte (B cell) <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Lymphocytes that mature in the bone marrow and produce antibodies. When activated by antigen (and helper T cells), they clone and differentiate into plasma cells (antibody factories) and memory B cells.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>B = Bone marrow (origin AND maturation). T = Thymus (maturation). Don't confuse maturation sites. Clonal selection = B cell with matching receptor is selected and expanded.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Plasma cells <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Short-lived effector B cells specialised for secreting large quantities of antibodies (up to 2,000 antibodies per second). They are the "antibody factories" of the adaptive immune response.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Plasma cells are terminally differentiated — they don't divide or persist long-term. Memory B cells serve the long-term role. Confusing them loses marks.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Memory cells <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Long-lived B and T cells produced during the primary immune response that persist in the body. Upon re-exposure to the same antigen, they enable a faster, stronger secondary immune response — the basis of immunological memory.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Memory cells are the entire biological basis of vaccination. Examiners love asking you to link memory cells → secondary response → vaccines. Practice drawing the primary vs. secondary antibody response graph.</div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Clonal selection &amp; expansion <span class="toggle-icon">▾</span></div>
+        <div class="def-body">The process by which a B (or T) cell with a receptor specific to the invading antigen is selected, stimulated to divide repeatedly, producing a large clone of identical cells all recognising the same antigen.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Use the correct sequence: antigen exposure → clonal selection of specific lymphocyte → clonal expansion → differentiation into effector cells + memory cells. This is the mechanism behind ALL adaptive immunity.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Agglutination <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Clumping of antigen-bearing pathogens caused when one antibody molecule binds to identical antigens on multiple pathogens simultaneously. Agglutinated clumps are more easily phagocytosed.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Antibodies have TWO binding sites — this is why agglutination is possible. Each arm of the Y can bind one pathogen, cross-linking them into clumps. Mention bivalency for top marks.</p></div>
+      </div>
+    </div>
+    <div class="compare-2">
+      <div class="ccard">
+        <div class="ccard-head">Primary response</div>
+        <ul>
+          <li>First exposure to antigen</li>
+          <li>Slow (5–10 day lag)</li>
+          <li>Lower antibody titre</li>
+          <li>Predominantly IgM produced</li>
+          <li>Memory cells formed</li>
+        </ul>
+      </div>
+      <div class="ccard">
+        <div class="ccard-head">Secondary response</div>
+        <ul>
+          <li>Re-exposure to same antigen</li>
+          <li>Rapid (1–3 days)</li>
+          <li>Much higher antibody titre</li>
+          <li>Predominantly IgG produced</li>
+          <li>Due to memory cell activation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout violet">
+      <span class="callout-label">Antibody mechanisms — know all three</span>
+      (1) <strong>Neutralisation</strong> — antibodies coat viral surface proteins, blocking receptor binding to host cells. (2) <strong>Agglutination</strong> — cross-linking of pathogens for easier phagocytosis. (3) <strong>Opsonisation</strong> — antibody coating (opsonins) marks pathogens for phagocytosis by macrophages. A question on "how antibodies protect the body" expects all three.
+    </div>
+  </section>
+
+  <div class="soft-divider"></div>
+
+  <!-- ═══════════════════════════════════
+       UNIT 5 — CELL-MEDIATED
+  ═══════════════════════════════════ -->
+  <section class="unit-section u5" id="u5">
+    <div class="unit-header">
+      <div class="unit-number">5</div>
+      <div class="unit-header-text">
+        <h3>Cell-Mediated Immunity</h3>
+        <p>T lymphocytes, the role of each T cell subtype, and how this compares to humoral immunity.</p>
+      </div>
+    </div>
+    <div class="def-grid">
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">T lymphocyte (T cell) <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Lymphocytes that originate in bone marrow and mature in the thymus. Unlike B cells, they do not produce antibodies — instead they coordinate immune responses and directly kill infected/abnormal cells.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>T cells respond to antigens displayed on MHC molecules — they cannot recognise free-floating antigens like B cells can. This is a key distinction for comparison questions.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Helper T cells (CD4+) <span class="toggle-icon">▾</span></div>
+        <div class="def-body">T cells that bind to antigen presented on MHC II molecules of APCs. They release cytokines to activate cytotoxic T cells, stimulate B cell differentiation into plasma cells, and amplify the overall immune response. They are the "conductors" of adaptive immunity.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Helper T cells are required for <em>both</em> antibody-mediated and cell-mediated responses — destroying them (as HIV does) cripples the entire adaptive immune system. This is why HIV leads to AIDS.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Cytotoxic (killer) T cells (CD8+) <span class="toggle-icon">▾</span></div>
+        <div class="def-body">T cells that bind to foreign antigen displayed on MHC I of infected or tumour cells and kill them by releasing perforins (create pores in cell membrane) and granzymes (trigger apoptosis).</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Cytotoxic T cells target <em>body cells</em> infected from within (viruses, intracellular bacteria). Antibodies can't reach intracellular pathogens — this is why cell-mediated immunity is essential. Make this point in comparison answers.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Suppressor (regulatory) T cells <span class="toggle-icon">▾</span></div>
+        <div class="def-body">T cells (Tregs) that dampen and terminate the immune response once the infection is cleared, preventing excessive inflammation or autoimmunity by suppressing other T and B cell activity.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Failure of regulatory T cells leads to autoimmune disease (immune system attacks self). This is a classic application question — link Treg dysfunction to conditions like type 1 diabetes or rheumatoid arthritis.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Memory T cells <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Long-lived T cells produced during primary response that persist after infection clears. Upon re-exposure, they rapidly proliferate and differentiate, providing a faster and more intense secondary cell-mediated response.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Like memory B cells, memory T cells are the basis of long-term immunity. Vaccines must generate both B and T memory cells for lasting protection — especially for intracellular pathogens where cell-mediated immunity matters.</p></div>
+      </div>
+    </div>
+    <div class="process-box">
+      <h4>Steps of cell-mediated immunity</h4>
+      <ol class="step-list">
+        <li>Pathogen invades host cell; viral antigens displayed on MHC I surface</li>
+        <li>Macrophage engulfs pathogen, processes it, displays antigen on MHC II (APC function)</li>
+        <li>Helper T cell (CD4+) binds to MHC II–antigen complex; activated by cytokines</li>
+        <li>Clonal selection and expansion of helper T cells and cytotoxic T cells</li>
+        <li>Cytotoxic T cells (CD8+) scan for infected cells displaying antigen on MHC I</li>
+        <li>Perforins create pores in target cell membrane; granzymes trigger apoptosis</li>
+        <li>Memory T cells retained for rapid secondary response</li>
+        <li>Regulatory T cells suppress response once infection is cleared</li>
+      </ol>
+    </div>
+    <div class="compare-2">
+      <div class="ccard">
+        <div class="ccard-head">Antibody-mediated</div>
+        <ul>
+          <li>B cells produce antibodies</li>
+          <li>Targets extracellular pathogens</li>
+          <li>Antigen recognised free-floating</li>
+          <li>Produces plasma cells + memory B cells</li>
+          <li>Effective against bacteria, toxins</li>
+        </ul>
+      </div>
+      <div class="ccard">
+        <div class="ccard-head">Cell-mediated</div>
+        <ul>
+          <li>T cells directly kill or coordinate</li>
+          <li>Targets intracellular pathogens &amp; tumours</li>
+          <li>Antigen recognised on MHC molecules</li>
+          <li>Produces killer T cells + memory T cells</li>
+          <li>Effective against viruses, cancer cells</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout green">
+      <span class="callout-label">Synoptic link</span>
+      Both responses work together — macrophages and helper T cells link them. A question asking you to "trace the immune response to a bacterial infection" should include BOTH humoral and cell-mediated components, plus innate (phagocytosis, inflammation). Top students integrate all three in a single coherent narrative.
+    </div>
+  </section>
+
+  <div class="soft-divider"></div>
+
+  <!-- ═══════════════════════════════════
+       UNIT 6 — ACTIVE & PASSIVE
+  ═══════════════════════════════════ -->
+  <section class="unit-section u6" id="u6">
+    <div class="unit-header">
+      <div class="unit-number">6</div>
+      <div class="unit-header-text">
+        <h3>Active &amp; Passive Immunity</h3>
+        <p>How immunity is acquired — naturally or artificially, through your own immune response or borrowed antibodies.</p>
+      </div>
+    </div>
+    <div class="def-grid">
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Active immunity <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Immunity produced by the individual's own immune system following exposure to an antigen. Involves B and T cell activation, clonal expansion, and the formation of long-lasting memory cells. Can be natural or artificial.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Active = your immune system does the work = slow to develop but LONG-LASTING due to memory cells. Passive = borrowed antibodies = immediate but SHORT-LIVED (no memory cells formed). This contrast is the most-tested concept in this unit.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Passive immunity <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Immunity conferred by the transfer of pre-formed antibodies from another individual or source. Provides immediate but temporary protection as no memory cells are produced and antibodies are gradually degraded.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Duration: passive immunity lasts weeks to months. Active immunity (if memory cells form) can last decades. Mechanism for duration difference: passive = no memory cells; active = memory cells persist.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Natural active immunity <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Immunity resulting from natural infection — the individual encounters the actual pathogen, mounts a full immune response, and develops immunological memory. Example: recovering from chickenpox leaves lifelong immunity.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Natural active immunity typically produces the strongest and longest-lasting immunity because the body encounters the full, live pathogen and all its antigens. Useful comparison point when evaluating vaccine efficacy.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Artificial active immunity (vaccination) <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Deliberate administration of a vaccine (attenuated pathogen, inactivated pathogen, toxoid, or subunit antigen) to stimulate the immune system and generate immunological memory without causing disease.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>The word "immunisation" refers to the process of becoming immune; "vaccination" refers to the act of administering the vaccine. They are often used interchangeably but the distinction can be tested.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Natural passive immunity <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Transfer of maternal antibodies (IgG) to the fetus via the placenta, or IgA through breast milk. Provides the newborn with temporary protection while their own immune system matures.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Placental IgG lasts ~3–6 months — that's why babies need vaccines early. Breast milk provides IgA which protects mucosal surfaces (gut). Name the specific immunoglobulin classes for extra marks.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Artificial passive immunity <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Administration of pre-formed antibodies (antiserum/immunoglobulin) from an external source — human donors or animals — to provide rapid but temporary protection. Example: snake antivenom, rabies immunoglobulin post-exposure.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Used when there is no time for active immunity to develop (e.g. after exposure to rabies or a snakebite). Immediate effect but short-lived — no memory cells. This is the classic example examiners use.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Herd immunity <span class="toggle-icon">▾</span></div>
+        <div class="def-body">The indirect protection of unvaccinated/susceptible individuals when a sufficiently high proportion of a population is immune, reducing pathogen transmission and preventing epidemic spread. Threshold varies by pathogen's R₀ (e.g. ~95% for measles).</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Herd immunity protects people who CANNOT be vaccinated (immunocompromised, newborns, allergic). Always mention this group in discussions of why vaccination rates matter. A question on herd immunity expects you to explain <em>why</em> it works mechanistically.</p></div>
+      </div>
+    </div>
+    <div class="process-box">
+      <h4>The four vaccine types</h4>
+      <ol class="step-list">
+        <li><strong>Live attenuated vaccine:</strong> Weakened but living pathogen (e.g. MMR, varicella). Strongest immune response; not suitable for immunocompromised individuals.</li>
+        <li><strong>Inactivated vaccine:</strong> Killed pathogen — cannot replicate (e.g. flu injection, hepatitis A). Safer, may need boosters as weaker response.</li>
+        <li><strong>Toxoid vaccine:</strong> Inactivated toxin (e.g. tetanus, diphtheria). Stimulates anti-toxin antibodies; the toxin is the disease-causing component.</li>
+        <li><strong>Subunit vaccine:</strong> Isolated protein antigen from pathogen (e.g. hepatitis B, HPV). Very safe — no risk of infection; may need adjuvant to boost response.</li>
+      </ol>
+    </div>
+    <div class="callout amber">
+      <span class="callout-label">Evaluating vaccines — health, social, cultural, economic</span>
+      Health: side effects, contraindications, efficacy over time. Social: hesitancy, misinformation, cultural distrust. Cultural: religious objections, traditional medicine preferences. Economic: cost of development, cold chain storage in low-income settings, cost-effectiveness vs. disease burden. Extended response questions often ask you to evaluate from multiple perspectives.
+    </div>
+  </section>
+
+  <div class="soft-divider"></div>
+
+  <!-- ═══════════════════════════════════
+       UNIT 7 — DRUGS
+  ═══════════════════════════════════ -->
+  <section class="unit-section u7" id="u7">
+    <div class="unit-header">
+      <div class="unit-number">7</div>
+      <div class="unit-header-text">
+        <h3>Antibiotics &amp; Antivirals</h3>
+        <p>How we treat infections pharmacologically — and why antibiotic resistance is a global crisis.</p>
+      </div>
+    </div>
+    <div class="def-grid">
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Antibiotics <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Chemical substances that selectively inhibit or kill bacteria by targeting structures absent in human cells — primarily the cell wall (peptidoglycan), 70S ribosomes, or DNA gyrase. They exploit differences between prokaryotic and eukaryotic cell biology.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Antibiotics are <em>selective</em> — they target bacterial-specific structures. Penicillin blocks peptidoglycan synthesis → cell wall weakness → osmotic lysis. Naming a specific antibiotic and its exact target demonstrates 99-ATAR understanding.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Bactericidal vs. bacteriostatic <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Bactericidal antibiotics <em>kill</em> bacteria directly (e.g. penicillin, ciprofloxacin). Bacteriostatic antibiotics <em>inhibit growth</em> and reproduction, allowing the immune system to clear remaining bacteria (e.g. tetracycline, erythromycin).</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Bacteriostatic antibiotics require a functional immune system to be effective — they're less appropriate for immunocompromised patients. Always consider context when discussing antibiotic choice.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Broad vs. narrow spectrum <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Broad-spectrum antibiotics target a wide range of gram-positive and gram-negative bacteria (e.g. amoxicillin). Narrow-spectrum antibiotics target specific types (e.g. penicillin G targets gram-positive only). Broad-spectrum increases risk of disrupting microbiome and driving resistance.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Narrow spectrum is preferred when pathogen is identified — preserves microbiome, less selective pressure for resistance. Broad spectrum used when pathogen is unknown or life-threatening. Link to antibiotic stewardship.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Antibiotic resistance <span class="toggle-icon">▾</span></div>
+        <div class="def-body">The ability of bacteria to survive and multiply despite antibiotic treatment. Mechanisms include: enzyme production (e.g. beta-lactamase), altered binding sites, efflux pumps, and reduced permeability. Spread via natural selection and horizontal gene transfer (plasmids).</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Resistance arises by natural selection — resistant mutants survive → reproduce → resistance spreads. Overuse and incomplete courses accelerate this. Multiple drug resistance (MDR) and total drug resistance (TDR) are outcomes. Name MRSA as an example.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Antivirals <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Drugs that inhibit viral replication without directly killing the virus. Mechanisms: blocking viral entry (e.g. fusion inhibitors), inhibiting viral enzymes (e.g. neuraminidase inhibitors like oseltamivir/Tamiflu, reverse transcriptase inhibitors in HIV treatment).</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Antivirals are harder to develop because viruses use host cell machinery — difficult to target virus-specific steps without harming the host. Explain this challenge in "why antiviral drug development is difficult" questions.</p></div>
+      </div>
+    </div>
+    <div class="callout green">
+      <span class="callout-label">Why antibiotics don't work on viruses</span>
+      Viruses lack a cell wall, prokaryotic ribosomes, and other bacterial-specific structures that antibiotics target. Prescribing antibiotics for viral infections is harmful — it kills normal flora, drives resistance, and leaves the patient with no benefit. Examiners often ask students to explain this reasoning.
+    </div>
+  </section>
+
+  <div class="soft-divider"></div>
+
+  <!-- ═══════════════════════════════════
+       UNIT 8 — RECOMBINANT DNA
+  ═══════════════════════════════════ -->
+  <section class="unit-section u8" id="u8">
+    <div class="unit-header">
+      <div class="unit-number">8</div>
+      <div class="unit-header-text">
+        <h3>Recombinant DNA Technology</h3>
+        <p>How we engineer bacteria to produce vaccines, hormones, and other therapeutics. A high-marks topic.</p>
+      </div>
+    </div>
+    <div class="def-grid">
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Recombinant DNA <span class="toggle-icon">▾</span></div>
+        <div class="def-body">DNA produced by combining genetic material from two different sources (organisms). A gene of interest is isolated from one organism and inserted into the genome of another (often bacteria or yeast) to produce a desired protein.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>The core idea: isolate gene → cut with restriction enzyme → insert into vector → transform host cell → host cell produces the protein. Know the full sequence for a 6-mark extended response.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Restriction enzyme (endonuclease) <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Bacterial enzymes that recognise and cut specific palindromic DNA sequences (recognition sites). Can produce blunt ends (straight cut) or sticky ends (staggered cut). The same enzyme is used to cut both the donor gene and the vector, producing complementary sticky ends.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Sticky ends are preferred — the short, single-stranded overhangs have complementary base sequences that can hydrogen bond to each other, facilitating ligation. Explain WHY sticky ends are more useful than blunt ends.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">DNA ligase <span class="toggle-icon">▾</span></div>
+        <div class="def-body">An enzyme that catalyses the formation of phosphodiester bonds between adjacent nucleotides, permanently joining the gene of interest to the vector DNA — "sealing" the recombinant DNA molecule.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Ligase is the "molecular glue." Note that the same restriction enzyme produces sticky ends that anneal by hydrogen bonding — ligase then covalently bonds the sugar-phosphate backbone. Two distinct steps.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Vector <span class="toggle-icon">▾</span></div>
+        <div class="def-body">A DNA vehicle used to deliver a gene of interest into a host cell. Vectors must contain: an origin of replication, a selectable marker (e.g. antibiotic resistance gene), and a multiple cloning site. Common vectors: plasmids, bacteriophages.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>List the three required features of a vector and explain each: origin of replication (allows autonomous replication in host), selectable marker (identifies transformed cells), multiple cloning site (site for gene insertion).</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Plasmid <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Small, circular, double-stranded DNA molecules found naturally in bacteria, separate from the main chromosome. They can replicate independently and are the most commonly used vectors in recombinant DNA technology.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Plasmids are naturally transferred between bacteria via conjugation — this is also how antibiotic resistance genes spread in nature. Link recombinant DNA technology to natural horizontal gene transfer.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Recombinant &amp; DNA vaccines <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Recombinant vaccines use a pathogen antigen produced by recombinant DNA technology (e.g. hepatitis B surface antigen). DNA vaccines inject plasmid DNA encoding the antigen directly into host cells, which then produce the antigen themselves and trigger an immune response.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>DNA vaccines are novel: host cells produce antigen → MHC I presentation → cytotoxic T cell response as well as humoral (B cell) response. This is an advantage over traditional vaccines. mRNA vaccines (e.g. COVID-19) work on a similar principle.</p></div>
+      </div>
+    </div>
+    <div class="process-box">
+      <h4>Producing human insulin (Humulin) — full process</h4>
+      <ol class="step-list">
+        <li>Human insulin gene identified and isolated from human cells using reverse transcriptase (mRNA → cDNA)</li>
+        <li>Same restriction enzyme cuts both insulin gene and bacterial plasmid at recognition sites → sticky ends formed</li>
+        <li>Insulin gene mixed with open plasmid → sticky ends anneal by complementary base pairing</li>
+        <li>DNA ligase seals the phosphodiester bonds → recombinant plasmid formed</li>
+        <li>Recombinant plasmid inserted into <em>E. coli</em> bacteria (transformation)</li>
+        <li>Bacteria grown in fermenters; insulin gene transcribed and translated by bacterial machinery</li>
+        <li>Human insulin purified from bacterial culture and packaged for medical use</li>
+      </ol>
+    </div>
+    <div class="callout violet">
+      <span class="callout-label">Key terminology</span>
+      A <em>genetically modified organism (GMO)</em> has had foreign DNA inserted. A <em>transgenic organism</em> specifically contains a gene from a different species. <em>Artificial selection</em> (selective breeding) is different — it selects for traits already present without inserting new genes. Make sure you don't conflate selective breeding with genetic engineering.
+    </div>
+  </section>
+
+  <div class="soft-divider"></div>
+
+  <!-- ═══════════════════════════════════
+       UNIT 9 — GENE & CELL THERAPY
+  ═══════════════════════════════════ -->
+  <section class="unit-section u9" id="u9">
+    <div class="unit-header">
+      <div class="unit-number">9</div>
+      <div class="unit-header-text">
+        <h3>Gene Therapy &amp; Cell Replacement</h3>
+        <p>Treating disease at the genetic level and replacing damaged tissues with engineered cells.</p>
+      </div>
+    </div>
+    <div class="def-grid">
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Gene therapy <span class="toggle-icon">▾</span></div>
+        <div class="def-body">A treatment strategy that introduces, alters, or replaces genetic material within a patient's cells to treat or prevent disease — either replacing a defective gene (germ-line or somatic), silencing an overactive gene, or introducing a new gene.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Somatic gene therapy affects body cells only (non-heritable). Germline therapy modifies reproductive cells (heritable — ethically controversial). The distinction matters for ethical questions.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Cystic fibrosis (gene therapy application) <span class="toggle-icon">▾</span></div>
+        <div class="def-body">CF is caused by a mutation in the CFTR gene on chromosome 7, resulting in defective chloride ion channels → thick, sticky mucus accumulating in lungs, pancreas, and gut. Gene therapy aims to deliver a functional CFTR gene to airway epithelial cells via viral vector.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Know the full pathology: CFTR mutation → impaired Cl⁻ transport → water follows osmotically → dehydrated, viscous mucus → blocked airways → bacterial colonisation → progressive lung damage. Each step is exam material.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Huntington's disease <span class="toggle-icon">▾</span></div>
+        <div class="def-body">An autosomal dominant neurodegenerative disorder caused by a trinucleotide repeat (CAG) expansion in the HTT gene on chromosome 4, producing toxic huntingtin protein that causes progressive destruction of neurons in the basal ganglia and cortex.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Autosomal dominant = only ONE copy of the mutant allele causes disease. Every child of an affected parent has a 50% chance of inheriting it. Symptoms appear in middle age (35–50) — why is this ethically significant? Great extended response potential.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Parkinson's disease <span class="toggle-icon">▾</span></div>
+        <div class="def-body">A neurodegenerative disorder characterised by progressive loss of dopaminergic neurons in the substantia nigra, leading to reduced dopamine → impaired motor control (tremor, rigidity, bradykinesia, postural instability).</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Cell replacement therapy aims to replace lost dopaminergic neurons using stem cells. Link: dopamine deficit → basal ganglia circuit dysfunction → motor symptoms. L-DOPA is the conventional treatment (converted to dopamine in the brain).</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Alzheimer's disease <span class="toggle-icon">▾</span></div>
+        <div class="def-body">A progressive neurodegenerative disorder characterised by accumulation of amyloid-beta plaques between neurons and tau protein tangles within neurons, causing synapse loss, widespread neuronal death, and cognitive decline.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Risk factors: age (strongest), APOE4 gene, family history, cardiovascular factors. Cell replacement therapy is limited because Alzheimer's involves widespread cortical damage — unlike Parkinson's which is more localised. This is a useful comparison point.</p></div>
+      </div>
+      <div class="def-card" onclick="toggleDef(this)">
+        <div class="def-term">Cell replacement therapy <span class="toggle-icon">▾</span></div>
+        <div class="def-body">Treatment involving the transplantation of stem cells or differentiated cells into a patient to replace damaged or lost cells. Stem cells (embryonic or induced pluripotent) can be directed to differentiate into the required cell type, theoretically replacing any lost tissue.</div>
+        <div class="def-tip"><div class="tip-badge">99 ATAR tip</div><p>Induced pluripotent stem cells (iPSCs) are adult cells reprogrammed back to a pluripotent state — they avoid the ethical issues of embryonic stem cells and reduce immune rejection (patient's own cells). Know this advantage.</p></div>
+      </div>
+    </div>
+    <div class="callout teal">
+      <span class="callout-label">Advantages of gene therapy</span>
+      (1) Potential to cure genetic diseases at the source, not just manage symptoms. (2) Long-lasting or permanent correction — may only need one treatment. (3) Applicable to diseases with no other cure. Limitations: delivery challenges, immune response to viral vectors, off-target effects, high cost, ethical concerns with germline editing (heritable changes).
+    </div>
+  </section>
+
+  </div><!-- /content -->
+
+  <!-- ═══════════════════════════════════
+       PRACTICE QUESTIONS
+  ═══════════════════════════════════ -->
+  <div class="q-hero" id="practice">
+    <span class="eyebrow">Practice &amp; Revision</span>
+    <h2>Practice Questions</h2>
+    <p>Written in WACE exam style. Tap "Reveal model answer" after you've had a go — model answers are written at 99 ATAR standard.</p>
+  </div>
+
+  <div class="q-content">
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q1</span><span class="q-marks">3 marks</span><span class="q-tag" style="background:#fdf0d8;color:#9c6f20">Infectious Disease</span></div>
+      <div class="q-text">Distinguish between a bacterium and a virus as pathogens. In your response, refer to structural features and disease mechanisms of each.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p>Bacteria are single-celled prokaryotic organisms with a peptidoglycan cell wall, 70S ribosomes, and circular DNA — they can reproduce independently. They cause disease by producing toxins (exotoxins/endotoxins) that disrupt host physiology, or by directly invading and destroying host cells. In contrast, viruses are acellular particles consisting only of genetic material (DNA or RNA) enclosed in a protein capsid, sometimes with a lipid envelope. They cannot replicate independently and must hijack host cell machinery. They cause disease by lysing host cells during replication, or by triggering damaging immune responses.</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q2</span><span class="q-marks">4 marks</span><span class="q-tag" style="background:#dff2ee;color:#1a5048">External Defences</span></div>
+      <div class="q-text">Describe how the respiratory system protects against pathogen entry. In your answer, identify and explain both physical and chemical defence mechanisms.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p><strong>Physical:</strong> The respiratory tract is lined with mucous membranes. Goblet cells secrete mucus, which physically traps inhaled pathogens and particles. Cilia — tiny hair-like projections on epithelial cells — beat rhythmically upward (the mucociliary escalator), moving mucus and trapped pathogens toward the throat to be swallowed or expelled. This prevents pathogens from reaching the delicate alveolar surface.<br><br><strong>Chemical:</strong> Mucus contains lysozyme, an enzyme that cleaves peptidoglycan bonds in bacterial cell walls, causing osmotic lysis. The nasal passages also produce secretions with slightly acidic pH, inhibiting microbial growth. Additionally, coughing and sneezing are reflex protective mechanisms that forcefully expel pathogens from the airway.</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q3</span><span class="q-marks">5 marks</span><span class="q-tag" style="background:#faeaea;color:#b85050">Innate Immunity</span></div>
+      <div class="q-text">Describe the process of inflammation in response to bacterial infection of the skin. In your answer, include the role of histamine and chemokines.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p>When bacteria breach the skin, tissue-resident mast cells detect pathogen-associated molecular patterns (PAMPs) and release histamine and heparin. Histamine causes local arterioles to dilate (vasodilation), increasing blood flow to the area — producing redness and heat. It also increases the permeability of capillary walls, allowing plasma proteins (including complement) and fluid to leak into tissues, causing swelling and pain as pressure stimulates nerve endings.<br><br>Simultaneously, activated macrophages and mast cells release chemokines — chemical attractants that establish a concentration gradient. Neutrophils in nearby blood vessels are drawn along this gradient (chemotaxis) and migrate through capillary walls (diapedesis) to the site of infection. There they phagocytose bacteria via phagosome formation and lysosomal enzyme digestion. Dead neutrophils accumulate as pus. This entire response is non-specific and occurs without prior exposure to the bacteria.</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q4</span><span class="q-marks">2 marks</span><span class="q-tag" style="background:#faeaea;color:#b85050">Innate Immunity</span></div>
+      <div class="q-text">Explain one benefit and one risk of fever as a response to infection.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p><strong>Benefit:</strong> Elevated temperature increases the metabolic rate and activity of phagocytes, enhancing the efficiency of phagocytosis. Additionally, many pathogen enzymes have an optimal temperature close to 37°C, so fever inhibits their function and slows pathogen replication.<br><br><strong>Risk:</strong> Fever above approximately 40°C causes denaturation of host proteins and enzymes (including those involved in neural function), potentially leading to febrile seizures, dehydration, and organ damage if not managed.</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q5</span><span class="q-marks">6 marks</span><span class="q-tag" style="background:#eeeafb;color:#6254a8">Antibody-Mediated</span></div>
+      <div class="q-text">Outline the process of antibody-mediated immunity following first exposure to a bacterial antigen. Include the roles of antigen-presenting cells, B cells, plasma cells, and memory cells.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <ul>
+          <li>Macrophages engulf bacteria via phagocytosis and process antigens, displaying them on MHC II molecules — acting as antigen-presenting cells (APCs).</li>
+          <li>Helper T cells (CD4+) recognise the MHC II–antigen complex and are activated, releasing cytokines (interleukins).</li>
+          <li>Cytokines stimulate clonal selection: the B cell with a surface immunoglobulin complementary to the bacterial antigen is selected and undergoes clonal expansion — rapidly dividing to produce many identical clones.</li>
+          <li>B cell clones differentiate into: (a) plasma cells — short-lived, secreting ~2,000 antibodies/second specific to the antigen; and (b) memory B cells — long-lived cells retained in the body after infection clears.</li>
+          <li>Antibodies bind to the antigen via complementary variable regions, neutralising pathogens, causing agglutination, and opsonising bacteria for phagocytosis.</li>
+          <li>This primary response has a lag period of 5–10 days; on re-exposure, memory B cells enable a rapid, amplified secondary response.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q6</span><span class="q-marks">4 marks</span><span class="q-tag" style="background:#e8f3e5;color:#27500A">Cell-Mediated</span></div>
+      <div class="q-text">Compare the roles of helper T cells and cytotoxic T cells in the cell-mediated immune response.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p><strong>Helper T cells (CD4+):</strong> Activated when they bind to antigen presented on MHC II molecules of APCs (e.g. macrophages). They release cytokines that amplify the immune response — stimulating clonal expansion of cytotoxic T cells and activating B cells. They do not directly kill infected cells but are essential coordinators of BOTH humoral and cell-mediated responses.<br><br><strong>Cytotoxic T cells (CD8+):</strong> Activated by cytokines from helper T cells. They scan host cells for foreign antigen displayed on MHC I and directly kill infected cells by releasing perforins (which form pores in the target membrane) and granzymes (which trigger apoptosis). They are essential for eliminating intracellular pathogens that antibodies cannot reach.</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q7</span><span class="q-marks">3 marks</span><span class="q-tag" style="background:#faeaea;color:#b85050">Active &amp; Passive</span></div>
+      <div class="q-text">Explain why passive immunity provides immediate but short-term protection, whereas active immunity provides longer-lasting immunity.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p>Passive immunity involves the transfer of pre-formed antibodies from an external source (e.g. antiserum injection or maternal IgG via placenta). Protection is immediate because the antibodies are already present and can bind the antigen without delay. However, it is short-lived (weeks to months) because the recipient's immune system did not mount a primary response, so no memory B or T cells were produced — once the transferred antibodies degrade, protection is lost.<br><br>Active immunity requires the individual's own immune system to respond to an antigen (naturally or via vaccine). This takes longer (primary response lag of ~5–10 days), but results in the production of memory B and T cells that persist for years to decades. On re-exposure, these memory cells enable a rapid, amplified secondary response — providing long-lasting protection.</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q8</span><span class="q-marks">4 marks</span><span class="q-tag" style="background:#faeeda;color:#633806">Vaccines</span></div>
+      <div class="q-text">Describe the four types of vaccine preparations, giving an example and a key advantage or disadvantage for each.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <ul>
+          <li><strong>Live attenuated:</strong> e.g. MMR vaccine. Weakened but living pathogen elicits strong, long-lasting immunity. Disadvantage: contraindicated in immunocompromised individuals; rare risk of reverting to virulence.</li>
+          <li><strong>Inactivated:</strong> e.g. injected flu vaccine, hepatitis A. Killed pathogen — safe, stable. Disadvantage: weaker immune response, often requires booster doses.</li>
+          <li><strong>Toxoid:</strong> e.g. tetanus, diphtheria. Inactivated toxin — stimulates anti-toxin antibodies. Advantage: targets the disease-causing component (the toxin) rather than the whole pathogen.</li>
+          <li><strong>Subunit:</strong> e.g. hepatitis B, HPV. Isolated protein antigen only. Advantage: very safe — no risk of infection. Disadvantage: may need an adjuvant (immune-stimulating compound) to enhance antibody response.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q9</span><span class="q-marks">3 marks</span><span class="q-tag" style="background:#e8f3e5;color:#27500A">Antibiotics</span></div>
+      <div class="q-text">Explain why antibiotics are effective against bacterial infections but not viral infections.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p>Antibiotics work by selectively targeting structures or processes unique to bacterial cells — such as peptidoglycan cell wall synthesis (penicillin), 70S ribosomes (tetracycline), or bacterial DNA gyrase (fluoroquinolones). These structures are absent in both human (eukaryotic) cells and viruses, making antibiotics safe for humans and effective against bacteria.<br><br>Viruses, however, are acellular and lack all of these bacterial structures. They replicate by hijacking host cell machinery (human ribosomes, host cell enzymes), so antibiotics have no bacterial target to act on. Furthermore, antiviral drugs must target virus-specific steps such as receptor attachment or viral enzymes (e.g. neuraminidase) without harming host cell processes — making antivirals harder to develop and less broadly effective than antibiotics.</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q10</span><span class="q-marks">5 marks</span><span class="q-tag" style="background:#eeeafb;color:#6254a8">Recombinant DNA</span></div>
+      <div class="q-text">Outline the steps used in recombinant DNA technology to produce a therapeutic protein such as human insulin. Include the roles of restriction enzymes, DNA ligase, and plasmids.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <ul>
+          <li>The human insulin gene is isolated using reverse transcriptase to produce a complementary DNA (cDNA) copy from insulin mRNA.</li>
+          <li>The same restriction enzyme (endonuclease) is used to cut both the insulin gene and a bacterial plasmid at the same recognition site, producing complementary sticky ends (staggered cuts) with single-stranded overhangs.</li>
+          <li>The insulin gene and linearised plasmid are mixed together; the complementary sticky ends anneal via hydrogen bonding between complementary base pairs.</li>
+          <li>DNA ligase catalyses the formation of phosphodiester bonds, permanently sealing the insulin gene into the plasmid — creating a recombinant plasmid.</li>
+          <li>The recombinant plasmid is inserted into <em>Escherichia coli</em> (transformation). Transformed bacteria are identified using the selectable marker (antibiotic resistance). Bacteria are cultured in fermenters; their cellular machinery transcribes and translates the insulin gene, producing human insulin, which is then purified for clinical use.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q11</span><span class="q-marks">4 marks</span><span class="q-tag" style="background:#dff2ee;color:#1a5048">Gene Therapy</span></div>
+      <div class="q-text">Describe the pathology of cystic fibrosis and explain how gene therapy could theoretically treat this condition.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p><strong>Pathology:</strong> Cystic fibrosis is caused by an autosomal recessive mutation in the CFTR gene (chromosome 7), which codes for a chloride ion channel protein. Defective CFTR → impaired Cl⁻ secretion across epithelial membranes → water cannot follow by osmosis → thick, viscous mucus accumulates in the lungs, pancreas, and digestive tract. In the lungs, this mucus impairs the mucociliary escalator, creating a breeding ground for bacterial infections (<em>Pseudomonas aeruginosa</em>), causing progressive lung damage and respiratory failure.<br><br><strong>Gene therapy approach:</strong> A functional copy of the CFTR gene is delivered to airway epithelial cells using a viral vector (e.g. adeno-associated virus) administered via aerosol inhalation. The CFTR gene is transcribed and translated, restoring functional Cl⁻ channels in cell membranes — normalising mucus viscosity and restoring mucociliary clearance. Challenges include: repeated administration needed (airway cells are replaced frequently), immune response to the vector, and difficulty achieving sufficient gene delivery throughout all affected tissue.</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q12</span><span class="q-marks">3 marks</span><span class="q-tag" style="background:#dff2ee;color:#1a5048">Cell Replacement</span></div>
+      <div class="q-text">Explain how cell replacement therapy could be used to treat Parkinson's disease. Include the cause of Parkinson's disease in your response.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p>Parkinson's disease results from the progressive degeneration and death of dopaminergic neurons in the substantia nigra (part of the basal ganglia). This reduces dopamine levels, disrupting the neural circuits controlling smooth voluntary movement — causing the characteristic tremor, rigidity, bradykinesia (slowness of movement), and postural instability.<br><br>Cell replacement therapy aims to restore dopamine production by transplanting new dopaminergic neurons, derived by differentiating stem cells (embryonic stem cells or induced pluripotent stem cells — iPSCs) into the substantia nigra. If successfully integrated, these neurons restore dopamine signalling and improve motor function. iPSCs derived from the patient's own cells reduce immune rejection. Challenges include ensuring correct differentiation, survival, and synaptic integration of transplanted cells.</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q13</span><span class="q-marks">2 marks</span><span class="q-tag" style="background:#eeeafb;color:#6254a8">Antibody Structure</span></div>
+      <div class="q-text">Describe the structure of an antibody and explain how its structure relates to its function.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p>An antibody (immunoglobulin) is a Y-shaped glycoprotein composed of four polypeptide chains — two heavy and two light — linked by disulfide bonds. The tips of the Y-shaped molecule contain the variable regions, which differ between antibodies and fold into a specific three-dimensional antigen-binding site complementary in shape to one particular antigen epitope (lock-and-key specificity). The constant region of the heavy chain determines the antibody class and mediates effector functions (e.g. complement activation, binding to phagocyte receptors for opsonisation). Having two identical binding sites allows one antibody to cross-link antigens on two pathogens simultaneously — enabling agglutination.</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q14</span><span class="q-marks">6 marks</span><span class="q-tag" style="background:#faeeda;color:#633806">Extended Response</span></div>
+      <div class="q-text">A person is vaccinated against influenza (flu). Explain the series of events that occur in their immune system following vaccination, and explain why they are better protected against flu in subsequent seasons.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p><strong>Following vaccination (primary response):</strong> The inactivated or attenuated influenza antigens are engulfed by macrophages (APCs), which process and display antigen fragments on MHC II molecules. Helper T cells (CD4+) recognise the antigen-MHC II complex and are activated, releasing cytokines. These cytokines stimulate clonal selection of B cells with immunoglobulins specific to the influenza antigen. Selected B cells undergo clonal expansion, differentiating into plasma cells (secreting anti-influenza antibodies) and memory B cells. Simultaneously, cytotoxic T cell clones are expanded and memory T cells formed. The primary response is slow (5–10 day lag) and produces relatively modest antibody levels.</p>
+        <p style="margin-top:8px;"><strong>Secondary exposure (natural infection or booster):</strong> Memory B and T cells persist long-term. On re-exposure to the same influenza antigens, memory B cells are rapidly activated — there is no lag period. Clonal expansion is faster and more extensive, producing a much higher antibody titre within 1–3 days. Memory T cells similarly mount a rapid cytotoxic response. The amplified antibody levels typically neutralise the virus before significant infection and symptoms develop — conferring protection. However, influenza mutates rapidly (antigenic drift/shift), which is why annual reformulation of the vaccine is necessary to match circulating strains.</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q15</span><span class="q-marks">3 marks</span><span class="q-tag" style="background:#faeeda;color:#633806">Herd Immunity</span></div>
+      <div class="q-text">Define herd immunity and explain why it is important to maintain high vaccination rates in a community.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p>Herd immunity (community immunity) occurs when a sufficiently high proportion of a population is immune to an infectious disease — through vaccination or prior infection — such that the pathogen cannot sustain transmission chains, indirectly protecting susceptible individuals who cannot be vaccinated.<br><br>High vaccination rates are essential because: (1) some individuals cannot be vaccinated — neonates (immune system immature), immunocompromised patients (cancer, HIV), and those with vaccine allergies rely entirely on herd immunity for protection; (2) when vaccination rates fall below the herd immunity threshold (e.g. ~95% for measles, R₀ ≈ 12–18), the pathogen can spread through the unvaccinated proportion, potentially causing outbreaks that endanger the most vulnerable. Maintaining high rates protects the whole community, not just the vaccinated individual.</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q16</span><span class="q-marks">4 marks</span><span class="q-tag" style="background:#e8f3e5;color:#27500A">Antibiotic Resistance</span></div>
+      <div class="q-text">Explain how antibiotic resistance develops and spreads in bacterial populations. In your answer, refer to natural selection and plasmids.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p>Antibiotic resistance arises by natural selection. Within a bacterial population, random mutations occasionally produce individuals with resistance mechanisms — such as enzymes that inactivate the antibiotic (e.g. beta-lactamase destroys penicillin), modified binding sites that the drug cannot attach to, or efflux pumps that expel the drug. When antibiotics are introduced, susceptible bacteria are killed, but resistant variants survive and reproduce — passing on the resistance gene to daughter cells (vertical transmission). Over time, the population becomes predominantly resistant.<br><br>Resistance spreads rapidly between different bacterial species via horizontal gene transfer. Resistance genes are often encoded on plasmids — small, circular DNA molecules that can be transferred between bacteria through conjugation (direct cell contact), transduction (via bacteriophage), or transformation (uptake of naked DNA). This allows resistance to spread beyond a single species or clone, contributing to multiple-drug resistance (MDR) and in extreme cases, total drug resistance (TDR).</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q17</span><span class="q-marks">2 marks</span><span class="q-tag" style="background:#dff2ee;color:#1a5048">Natural Killer Cells</span></div>
+      <div class="q-text">Explain how natural killer (NK) cells recognise and destroy virus-infected cells. How does their mechanism of action differ from cytotoxic T cells?</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p>NK cells are innate immune lymphocytes that use the "missing self" mechanism — healthy cells display MHC I molecules, which inhibit NK cell killing. Virus-infected cells often downregulate MHC I expression to evade cytotoxic T cells; NK cells detect this absence and are activated to kill the cell by releasing perforins and granzymes. Tumour cells similarly lack MHC I and are targeted.<br><br>The key difference from cytotoxic T cells: NK cells do not require prior sensitisation to a specific antigen — they respond immediately and non-specifically to any cell lacking MHC I. Cytotoxic T cells are antigen-specific (recognise a particular viral antigen on MHC I), require activation by helper T cells and clonal expansion, and are part of the adaptive (specific) immune response. NK cells act within hours; cytotoxic T cells take days to mobilise.</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q18</span><span class="q-marks">3 marks</span><span class="q-tag" style="background:#eeeafb;color:#6254a8">Recombinant DNA</span></div>
+      <div class="q-text">Explain why the same restriction enzyme must be used to cut both the gene of interest and the plasmid vector in recombinant DNA technology.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p>Each restriction enzyme recognises and cuts a specific palindromic DNA sequence (recognition site). When a staggered cut is made, it produces complementary single-stranded overhangs called "sticky ends." For the gene of interest to be inserted into the plasmid, their sticky ends must be complementary — able to anneal via complementary base pairing.<br><br>Using the same restriction enzyme on both the donor DNA and the plasmid guarantees that both produce identical overhangs — the sticky end of the gene will be perfectly complementary to the sticky end of the open plasmid. This allows the two fragments to hydrogen bond together and be permanently joined by DNA ligase. If different restriction enzymes were used, non-complementary ends would be produced and ligation could not occur.</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q19</span><span class="q-marks">3 marks</span><span class="q-tag" style="background:#faeaea;color:#b85050">Active &amp; Passive</span></div>
+      <div class="q-text">A newborn receives IgG antibodies from their mother via the placenta. Identify the type of immunity this represents and explain why this protection is temporary.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <p>This is <strong>natural passive immunity</strong> — the baby did not produce the antibodies itself; they were transferred pre-formed from the mother's circulation across the placenta. The "natural" qualifier refers to the route of transfer being a natural biological process (pregnancy), not a medical intervention.<br><br>The protection is temporary (lasting approximately 3–6 months) because: (1) the baby's immune system was not activated — no antigen was encountered, no clonal selection occurred, and no memory B or T cells were produced; (2) the transferred IgG antibodies are proteins that are gradually degraded over time. Once these antibodies are catabolised, the baby has no specific immunological memory to rapidly replace them, leaving the infant susceptible until they begin producing their own antibodies in response to natural exposures or vaccination.</p>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-meta"><span class="q-num">Q20</span><span class="q-marks">7 marks</span><span class="q-tag" style="background:#faeeda;color:#633806">Synoptic Extended Response</span></div>
+      <div class="q-text">Trace the complete immune response to a viral infection, from the moment the virus enters the body to full clearance of the infection. In your answer, integrate non-specific and specific immune responses, and explain the role of each type of immune cell involved.</div>
+      <button class="reveal-btn" onclick="revealAnswer(this)">Reveal model answer</button>
+      <div class="answer-box">
+        <span class="ans-label">Model answer</span>
+        <ul>
+          <li><strong>First-line (external) defences breached:</strong> Virus bypasses skin/mucous membrane barriers (e.g. enters via respiratory droplets into airways past mucus and cilia).</li>
+          <li><strong>Innate response — inflammation:</strong> Mast cells and macrophages detect viral PAMPs → histamine and cytokines released → vasodilation + increased permeability → neutrophils recruited by chemokines via diapedesis → phagocytosis of extracellular virus particles.</li>
+          <li><strong>Innate response — NK cells:</strong> Infected host cells downregulate MHC I to avoid T cell detection; NK cells detect the "missing self" signal and kill infected cells by releasing perforins (membrane pores) and granzymes (apoptosis inducers) — limiting early viral spread.</li>
+          <li><strong>Bridging innate and adaptive — APCs:</strong> Macrophages and dendritic cells phagocytose virus, process antigens, and present viral peptides on MHC II. They migrate to lymph nodes, presenting antigen to T cells.</li>
+          <li><strong>Adaptive — Helper T cells (CD4+):</strong> Recognise MHC II–viral antigen complex on APC; activated and secrete cytokines (IL-2, etc.) stimulating clonal expansion of both cytotoxic T cells and B cells.</li>
+          <li><strong>Adaptive — Antibody-mediated:</strong> B cells with antigen-specific receptors undergo clonal selection/expansion → differentiate into plasma cells (producing neutralising antibodies) and memory B cells. Antibodies neutralise free virus by blocking surface receptor binding and opsonise viral particles for phagocytosis.</li>
+          <li><strong>Adaptive — Cell-mediated:</strong> Cytotoxic T cells (CD8+) scan host cells displaying viral antigen on MHC I → bind and release perforins/granzymes → apoptosis of infected cells → virus cannot replicate within host cells.</li>
+          <li><strong>Resolution:</strong> Regulatory T cells (Tregs) release inhibitory cytokines, suppressing the immune response once viral load is eliminated — preventing autoimmune tissue damage. Memory B and T cells persist for long-term immunity.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- /q-content -->
+
+</main>
+
+<script>
+  const TOTAL_CARDS = 44;
+  let revealed = 0;
+
+  function toggleDef(card) {
+    const wasOpen = card.classList.contains('open');
+    if (!wasOpen) {
+      revealed++;
+      updateProgress();
+    }
+    card.classList.toggle('open');
+  }
+
+  function updateProgress() {
+    const pct = Math.min((revealed / TOTAL_CARDS) * 100, 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('revealed-count').textContent = Math.min(revealed, TOTAL_CARDS) + ' / ' + TOTAL_CARDS;
+  }
+
+  function revealAnswer(btn) {
+    const box = btn.nextElementSibling;
+    box.classList.toggle('shown');
+    btn.textContent = box.classList.contains('shown') ? 'Hide answer' : 'Reveal model answer';
+  }
+
+  // Intersection Observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.unit-section').forEach(s => observer.observe(s));
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  const scrollObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => scrollObserver.observe(s));
+</script>
+</body>
+</html>
